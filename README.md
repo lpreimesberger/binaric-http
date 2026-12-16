@@ -17,7 +17,7 @@ Maintained by Creative Artistic Technology Camp. Licensed under MIT.
 | effects | none (pure) |
 | bundle id | `c3232677fe16ea9ad6443c7d41e4bf37c2372e860bbef67aab53c8ae9c9c4176` |
 | signature | ML-DSA-87, verified (`binaric bundle verify`) |
-| status | signed 9-root bundle and `seq` 2 record built; catalog entry not yet added (see known issues) |
+| status | published as `seq` 2 in `docs/` (catalog `catalog-src/`) |
 
 ## Public functions
 
@@ -89,5 +89,5 @@ docs/             static catalog mirror (GitHub Pages)
 
 ## Known issues
 
-- The published mirror in `docs/` still has the old `seq` 1 record, whose bundle exposes 52 roots including test and probe helpers. The rebuilt `seq` 2 bundle exposes only the nine public roots, but the catalog rejects `seq` 2 (`first package for an (author, name) must be seq 1`). Until that is resolved, `docs/` should not be treated as the current release.
+- `docs/` still lists the `seq` 1 record, which was published earlier with a bundle that exposes 52 roots including test and probe helpers. It is kept for history. Install `seq` 2, which is the current release with the nine public roots.
 - `buf_new` is capped at 65535 bytes by the compiler, so any function that builds output in a buffer inherits that limit. Not yet measured against real request sizes.
