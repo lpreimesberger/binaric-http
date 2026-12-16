@@ -1,0 +1,8 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: odd length and non-hex digits are rejected
+(program [] () -> (bool)
+  (%in (const str "abcg"))
+  ((%okd %bs) (call @hex_decode %in))
+  (%ok (prim not %okd))
+  (results %ok))

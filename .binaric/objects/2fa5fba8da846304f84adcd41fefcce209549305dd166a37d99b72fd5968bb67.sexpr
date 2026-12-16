@@ -1,0 +1,9 @@
+(program [] () -> (bool) ; r0
+  (%n2 (const str "x"))
+  (%n4 (const str "yes"))
+  (%n0 (const bytes #x"7b2278223a7b2278223a226e6f227d2c2278223a22796573227d"))
+  ((%n1_0 %n1_1) (prim str_from_bytes %n0))
+  ((%n3_0 %n3_1) (call #dc1ab76d5050c37359db02b98b827228221e2588db6828c6e21fb6377e62d0e5 [] (str str) -> (bool str) %n1_1 %n2))
+  (%n5 (prim str_eq %n3_1 %n4))
+  (%n6 (prim and %n3_0 %n5))
+  (results %n6))

@@ -1,0 +1,4 @@
+(program [] ((%r0_a0 str) (%r0_a1 str) (%r0_a2 str) (%r0_a3 str) (%r0_a4 str)) -> (str) ; r0
+  (%n0 (const str "name"))
+  ((%n1_0 %n1_1) (call #01b6f4059746e9766057736043e23b0780be9a1789342f379f59f60fd9410626 [] (str str) -> (bool str) %r0_a4 %n0))
+  (results %n1_1))

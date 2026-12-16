@@ -1,0 +1,67 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: encode code point %cp as UTF-8 at %o. Returns (buf, ok, new_o). Surrogates (D800..DFFF) are rejected with no write.
+(program [] ((%buf buf) (%o i64) (%cp i64)) -> (buf bool i64)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%k2 (const i64 2))
+  (%k3 (const i64 3))
+  (%k6 (const i64 6))
+  (%k12 (const i64 12))
+  (%k63 (const i64 63))
+  (%k128 (const i64 128))
+  (%k192 (const i64 192))
+  (%k224 (const i64 224))
+  (%k2048 (const i64 2048))
+  (%k55296 (const i64 55296))
+  (%k57344 (const i64 57344))
+  (%tr (const bool true))
+  (%fl (const bool false))
+  (%c1 (prim lt %cp %k128))
+  (%c2 (prim lt %cp %k2048))
+  (%c3 (prim lt %cp %k55296))
+  (%c4 (prim lt %cp %k57344))
+  (%nc3 (prim not %c3))
+  (%sur (prim and %nc3 %c4))
+  ((%rb %rok %ro)
+    (if %c1
+      (then
+        ((%b1 %x1) (prim buf_set %buf %o %cp))
+        (%n1 (prim add %o %one))
+        (results %b1 %tr %n1))
+      (else
+        ((%rb2 %rok2 %ro2)
+          (if %c2
+            (then
+              (%h1 (prim shr_u %cp %k6))
+              (%h1b (prim bitor %h1 %k192))
+              ((%b2 %x2) (prim buf_set %buf %o %h1b))
+              (%l1 (prim bitand %cp %k63))
+              (%l1b (prim bitor %l1 %k128))
+              (%o1 (prim add %o %one))
+              ((%b3 %x3) (prim buf_set %b2 %o1 %l1b))
+              (%n2 (prim add %o %k2))
+              (results %b3 %tr %n2))
+            (else
+              ((%rb3 %rok3 %ro3)
+                (if %sur
+                  (then
+                    (results %buf %fl %o))
+                  (else
+                    (%h2 (prim shr_u %cp %k12))
+                    (%h2b (prim bitor %h2 %k224))
+                    ((%b4 %x4) (prim buf_set %buf %o %h2b))
+                    (%m6 (prim shr_u %cp %k6))
+                    (%m6m (prim bitand %m6 %k63))
+                    (%m6b (prim bitor %m6m %k128))
+                    (%o2 (prim add %o %one))
+                    ((%b5 %x5) (prim buf_set %b4 %o2 %m6b))
+                    (%l3 (prim bitand %cp %k63))
+                    (%l3b (prim bitor %l3 %k128))
+                    (%o3 (prim add %o %k2))
+                    ((%b6 %x6) (prim buf_set %b5 %o3 %l3b))
+                    (%n3 (prim add %o %k3))
+                    (results %b6 %tr %n3))))
+              (results %rb3 %rok3 %ro3))))
+        (results %rb2 %rok2 %ro2))))
+  (results %rb %rok %ro))

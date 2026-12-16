@@ -1,0 +1,10 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: a surrogate pair escape (\ud83d\ude00) is rejected, not silently mangled
+(program [] () -> (bool)
+  (%b (const bytes #x"7b2273223a225c75643833645c7564653030227d"))
+  ((%ok %s) (prim str_from_bytes %b))
+  (%key (const str "s"))
+  ((%found %v) (call @json_get_str %s %key))
+  (%res (prim not %found))
+  (results %res))

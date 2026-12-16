@@ -1,0 +1,4 @@
+(program [] () -> (str) ; r0
+  (%n0 (const bytes #x"574285bfb2b2e2b9d3f27ff5b3b11cd6d58292032a06b550daffb5d9a12e"))
+  (%n1 (call #25a6b6e1b317fec3605d65e0dd26e7e48183ab7cb237277f08ff7742ada8ed2d [] (bytes) -> (str) %n0))
+  (results %n1))

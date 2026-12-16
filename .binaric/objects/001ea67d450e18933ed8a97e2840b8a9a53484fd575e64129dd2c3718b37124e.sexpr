@@ -1,0 +1,7 @@
+(program [] () -> (bool) ; r0
+  (%n0 (const str "a%20b%2Fc+d"))
+  (%n2 (const bytes #x"6120622f632b64"))
+  ((%n1_0 %n1_1) (call #0154d39f6f1b338304db665b83da4ab68387287264c438903b831131703ceece [] (str) -> (bool bytes) %n0))
+  (%n3 (prim bytes_eq %n1_1 %n2))
+  (%n4 (prim and %n1_0 %n3))
+  (results %n4))

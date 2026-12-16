@@ -1,0 +1,115 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: decode the raw body of a JSON string (no quotes). Handles \" \\ \/ \b \f \n \r \t and \uXXXX (BMP, emitted as UTF-8).
+; Surrogate code units (\uD800-\uDFFF) are rejected (ok=false), as are invalid escapes. Raw control bytes are passed through (lenient).
+(program [] ((%raw bytes)) -> (bool bytes)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%true (const bool true))
+  (%false (const bool false))
+  (%fl (const bool false))
+  (%tr (const bool true))
+  (%empty (const bytes #x""))
+  (%n (prim bytes_len %raw))
+  (%is_empty (prim eq %n %zero))
+  ((%okr %outr)
+    (if %is_empty
+      (then
+        (results %true %empty))
+      (else
+        (%esct (call @json_unesc_table))
+        (%hext (call @nibble_table))
+        ((%okb %buf0) (prim buf_new %n %zero))
+        ((%f_i %f_o %f_ok %f_buf %f_s %f_n %f_e %f_h)
+          (theta ((%l_i i64 %zero) (%l_o i64 %zero) (%l_ok bool %true) (%l_buf buf %buf0) (%l_s bytes %raw) (%l_n i64 %n) (%l_e bytes %esct) (%l_h bytes %hext))
+            (%k0 (const i64 0))
+            (%k1 (const i64 1))
+            (%k2 (const i64 2))
+            (%k3 (const i64 3))
+            (%k4 (const i64 4))
+            (%k5 (const i64 5))
+            (%k6 (const i64 6))
+            (%k8 (const i64 8))
+            (%k12 (const i64 12))
+            (%k16 (const i64 16))
+            (%k92 (const i64 92))
+            (%k117 (const i64 117))
+            ((%okc %c) (prim bytes_at %l_s %l_i))
+            (%is_bs (prim eq %c %k92))
+            ((%rb %ro %ri %rk)
+              (if %is_bs
+                (then
+                  (%i1 (prim add %l_i %k1))
+                  ((%oke %e) (prim bytes_at %l_s %i1))
+                  (%is_u (prim eq %e %k117))
+                  ((%bb %ob %ib %kb)
+                    (if %is_u
+                      (then
+                        (%p2 (prim add %l_i %k2))
+                        (%p3 (prim add %l_i %k3))
+                        (%p4 (prim add %l_i %k4))
+                        (%p5 (prim add %l_i %k5))
+                        ((%q0 %d0) (prim bytes_at %l_s %p2))
+                        ((%q1 %d1) (prim bytes_at %l_s %p3))
+                        ((%q2 %d2) (prim bytes_at %l_s %p4))
+                        ((%q3 %d3) (prim bytes_at %l_s %p5))
+                        ((%r0 %v0) (prim bytes_at %l_h %d0))
+                        ((%r1 %v1) (prim bytes_at %l_h %d1))
+                        ((%r2 %v2) (prim bytes_at %l_h %d2))
+                        ((%r3 %v3) (prim bytes_at %l_h %d3))
+                        (%c0 (prim lt %v0 %k16))
+                        (%c1 (prim lt %v1 %k16))
+                        (%c2 (prim lt %v2 %k16))
+                        (%c3 (prim lt %v3 %k16))
+                        (%ca (prim and %c0 %c1))
+                        (%cb (prim and %c2 %c3))
+                        (%hexok (prim and %ca %cb))
+                        (%s12 (prim shl %v0 %k12))
+                        (%s8 (prim shl %v1 %k8))
+                        (%s4 (prim shl %v2 %k4))
+                        (%cp0 (prim bitor %s12 %s8))
+                        (%cp1 (prim bitor %cp0 %s4))
+                        (%cp (prim bitor %cp1 %v3))
+                        ((%pb %pok %po)
+                          (if %hexok
+                            (then
+                              ((%pb1 %pok1 %po1) (call @utf8_put %l_buf %l_o %cp))
+                              (results %pb1 %pok1 %po1))
+                            (else
+                              (results %l_buf %fl %l_o))))
+                        (%okx (prim and %l_ok %pok))
+                        (%ni6 (prim add %l_i %k6))
+                        (results %pb %po %ni6 %okx))
+                      (else
+                        ((%okm %m) (prim bytes_at %l_e %e))
+                        (%mz (prim eq %m %k0))
+                        ((%rbm %rom %rkm)
+                          (if %mz
+                            (then
+                              (results %l_buf %l_o %fl))
+                            (else
+                              ((%bw %okw) (prim buf_set %l_buf %l_o %m))
+                              (%on (prim add %l_o %k1))
+                              (results %bw %on %tr))))
+                        (%ri2 (prim add %l_i %k2))
+                        (%oks (prim and %l_ok %rkm))
+                        (results %rbm %rom %ri2 %oks))))
+                  (results %bb %ob %ib %kb))
+                (else
+                  ((%bw2 %okw2) (prim buf_set %l_buf %l_o %c))
+                  (%on1 (prim add %l_o %k1))
+                  (%ni1 (prim add %l_i %k1))
+                  (results %bw2 %on1 %ni1 %l_ok))))
+            (%cont (prim lt %ri %l_n))
+            (results %cont %ri %ro %rk %rb %l_s %l_n %l_e %l_h)))
+        (%bs (prim buf_freeze %f_buf))
+        ((%oksl %sl) (prim bytes_slice %bs %zero %f_o))
+        (%okall (prim and %f_ok %oksl))
+        (%res
+          (if %okall
+            (then
+              (results %sl))
+            (else
+              (results %empty))))
+        (results %okall %res))))
+  (results %okr %outr))

@@ -1,0 +1,12 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: json_get_str ignores the decoy "x" nested under "a" and returns the top-level "yes"
+(program [] () -> (bool)
+  (%b (const bytes #x"7b2261223a7b2278223a226e6f227d2c2278223a22796573227d"))
+  ((%ok %s) (prim str_from_bytes %b))
+  (%key (const str "x"))
+  ((%found %v) (call @json_get_str %s %key))
+  (%want (const str "yes"))
+  (%same (prim str_eq %v %want))
+  (%res (prim and %found %same))
+  (results %res))

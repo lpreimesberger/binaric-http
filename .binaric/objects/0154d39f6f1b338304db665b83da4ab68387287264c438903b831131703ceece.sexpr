@@ -1,0 +1,7 @@
+(program [] ((%r0_a0 str)) -> (bool bytes) ; r0
+  (%n0 (const i64 0))
+  (%n1 (const i64 1))
+  (%n2 (prim eq %n0 %n1))
+  (%n3 (prim str_as_bytes %r0_a0))
+  ((%n4_0 %n4_1) (call #e022a84413635e71a987f5e6a1e728eefede65e7a90b24eb9d20f42717dd54de [] (bytes bool) -> (bool bytes) %n3 %n2))
+  (results %n4_0 %n4_1))

@@ -1,0 +1,8 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: malformed %-escape is rejected
+(program [] () -> (bool)
+  (%in (const str "%zz"))
+  ((%okd %bs) (call @url_decode %in))
+  (%ok (prim not %okd))
+  (results %ok))

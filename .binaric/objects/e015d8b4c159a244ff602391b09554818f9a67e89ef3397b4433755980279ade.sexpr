@@ -1,0 +1,2 @@
+(program [] ((%r0_a0 str) (%r0_a1 str) (%r0_a2 str) (%r0_a3 str)) -> (str) ; r0
+  (results %r0_a1))

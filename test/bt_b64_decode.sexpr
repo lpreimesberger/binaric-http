@@ -1,0 +1,10 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: base64 decode of a padded string gives the original bytes
+(program [] () -> (bool)
+  (%in (const str "Zm9vYg=="))
+  ((%okd %bs) (call @base64_decode %in))
+  (%want (const bytes #x"666f6f62"))
+  (%eqb (prim bytes_eq %bs %want))
+  (%ok (prim and %okd %eqb))
+  (results %ok))

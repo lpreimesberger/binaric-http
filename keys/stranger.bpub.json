@@ -1,0 +1,7 @@
+{
+  "format": "binaric-pubkey-v1",
+  "alg": "ed25519",
+  "alg_id": 1,
+  "pubkey_hex": "2eaa0e945e3a0356665b2936cac32d70e44ce4513922d45806feaaeb44f59e31",
+  "pubkey_sha256": "819232aefaae17f4787e0236c1e1ba46e02307f795e910eebf073fba5055c3b9"
+}

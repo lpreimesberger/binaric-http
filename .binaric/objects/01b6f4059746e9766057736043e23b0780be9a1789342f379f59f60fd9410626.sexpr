@@ -1,0 +1,69 @@
+(program [] ((%r0_a0 str) (%r0_a1 str)) -> (bool str) ; r0
+  (%n0 (const i64 0))
+  (%n3 (const bool false))
+  (%n2 (const bool true))
+  (%n5 (const str ""))
+  (%n4 (const bytes #x""))
+  (%n6 (prim str_as_bytes %r0_a0))
+  (%n8 (prim bytes_len %n6))
+  (%n7 (prim str_as_bytes %r0_a1))
+  ((%n9_0 %n9_1 %n9_2 %n9_3 %n9_4 %n9_5 %n9_6)
+    (theta ((%r1_a0 i64 %n0) (%r1_a1 bool %n3) (%r1_a2 bytes %n4) (%r1_a3 bool %n2) (%r1_a4 bytes %n6) (%r1_a5 bytes %n7) (%r1_a6 i64 %n8)) ; r1
+      (%n11 (const i64 1))
+      (%n12 (const i64 38))
+      (%n13 (const i64 61))
+      (%n22 (const bool true))
+      (%n32 (const bytes #x""))
+      (%n14 (prim add %r1_a6 %n11))
+      (%n25 (prim not %r1_a1))
+      ((%n15_0 %n15_1) (call #3eb4f460806c94db25013fe615b43841153a67da2d159ca46cb5e7800594c041 [] (bytes i64 i64 i64) -> (bool i64) %r1_a4 %n12 %r1_a0 %r1_a6))
+      (%n16
+        (gamma %n15_0 ((%g16_a0 i64 %n15_1) (%g16_a1 i64 %r1_a6)) -> (i64)
+          (branch false ((%r3_a0 i64) (%r3_a1 i64)) -> (i64) ; r3
+            (results %r3_a1))
+          (branch true ((%r2_a0 i64) (%r2_a1 i64)) -> (i64) ; r2
+            (results %r2_a0))))
+      (%n34 (prim add %n16 %n11))
+      (%n35 (prim lt %n34 %n14))
+      ((%n17_0 %n17_1) (call #3eb4f460806c94db25013fe615b43841153a67da2d159ca46cb5e7800594c041 [] (bytes i64 i64 i64) -> (bool i64) %r1_a4 %n13 %r1_a0 %n16))
+      (%n18
+        (gamma %n17_0 ((%g18_a0 i64 %n17_1) (%g18_a1 i64 %n16)) -> (i64)
+          (branch false ((%r5_a0 i64) (%r5_a1 i64)) -> (i64) ; r5
+            (results %r5_a1))
+          (branch true ((%r4_a0 i64) (%r4_a1 i64)) -> (i64) ; r4
+            (results %r4_a0))))
+      (%n19 (prim sub %n18 %r1_a0))
+      ((%n20_0 %n20_1) (prim bytes_slice %r1_a4 %r1_a0 %n19))
+      ((%n21_0 %n21_1) (call #5d56ccfc28c52c86e0c9b0a4d7d60fbad499b8f30588e20a29840e7d0c5473de [] (bytes bool) -> (bool bytes) %n20_1 %n22))
+      (%n23 (prim bytes_eq %n21_1 %r1_a5))
+      (%n24 (prim and %n23 %n21_0))
+      (%n26 (prim and %n24 %n25))
+      ((%n27_0 %n27_1 %n27_2)
+        (gamma %n26 ((%g27_a0 bool %n17_0) (%g27_a1 i64 %n17_1) (%g27_a2 i64 %n11) (%g27_a3 i64 %n16) (%g27_a4 bytes %r1_a4) (%g27_a5 bytes %n32) (%g27_a6 bool %n22) (%g27_a7 bool %r1_a1) (%g27_a8 bytes %r1_a2) (%g27_a9 bool %r1_a3)) -> (bool bytes bool)
+          (branch false ((%r7_a0 bool) (%r7_a1 i64) (%r7_a2 i64) (%r7_a3 i64) (%r7_a4 bytes) (%r7_a5 bytes) (%r7_a6 bool) (%r7_a7 bool) (%r7_a8 bytes) (%r7_a9 bool)) -> (bool bytes bool) ; r7
+            (results %r7_a7 %r7_a8 %r7_a9))
+          (branch true ((%r6_a0 bool) (%r6_a1 i64) (%r6_a2 i64) (%r6_a3 i64) (%r6_a4 bytes) (%r6_a5 bytes) (%r6_a6 bool) (%r6_a7 bool) (%r6_a8 bytes) (%r6_a9 bool)) -> (bool bytes bool) ; r6
+            (%n28
+              (gamma %r6_a0 ((%g28_a0 i64 %r6_a1) (%g28_a1 i64 %r6_a2) (%g28_a2 i64 %r6_a3) (%g28_a3 bytes %r6_a4) (%g28_a4 bytes %r6_a5)) -> (bytes)
+                (branch false ((%r9_a0 i64) (%r9_a1 i64) (%r9_a2 i64) (%r9_a3 bytes) (%r9_a4 bytes)) -> (bytes) ; r9
+                  (results %r9_a4))
+                (branch true ((%r8_a0 i64) (%r8_a1 i64) (%r8_a2 i64) (%r8_a3 bytes) (%r8_a4 bytes)) -> (bytes) ; r8
+                  (%n29 (prim add %r8_a0 %r8_a1))
+                  (%n30 (prim sub %r8_a2 %n29))
+                  ((%n31_0 %n31_1) (prim bytes_slice %r8_a3 %n29 %n30))
+                  (results %n31_1))))
+            ((%n33_0 %n33_1) (call #5d56ccfc28c52c86e0c9b0a4d7d60fbad499b8f30588e20a29840e7d0c5473de [] (bytes bool) -> (bool bytes) %n28 %r6_a6))
+            (results %r6_a6 %n33_1 %n33_0))))
+      (%n36 (prim not %n27_0))
+      (%n37 (prim and %n36 %n35))
+      (results %n37 %n34 %n27_0 %n27_1 %n27_2 %r1_a4 %r1_a5 %r1_a6)))
+  (%n38 (prim and %n9_1 %n9_3))
+  ((%n39_0 %n39_1) (prim str_from_bytes %n9_2))
+  (%n40 (prim and %n38 %n39_0))
+  (%n41
+    (gamma %n40 ((%g41_a0 str %n39_1) (%g41_a1 str %n5)) -> (str)
+      (branch false ((%r11_a0 str) (%r11_a1 str)) -> (str) ; r11
+        (results %r11_a1))
+      (branch true ((%r10_a0 str) (%r10_a1 str)) -> (str) ; r10
+        (results %r10_a0))))
+  (results %n40 %n41))

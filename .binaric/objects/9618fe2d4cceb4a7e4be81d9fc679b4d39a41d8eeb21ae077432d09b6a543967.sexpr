@@ -1,0 +1,7 @@
+(program [] () -> (bool str) ; r0
+  (%n2 (const bytes #x"5a66"))
+  (%n0 (const bytes #x"7b226730223a7b22325f33223a7b7d2c202263223a2d39333135347d2c202259615f5867223a2d3131383233382c2022583158223a5b5d2c20225a66223a7b22615967223a223d222c202232613067223a22227d2c20226365593162223a22474d414e227d"))
+  ((%n3_0 %n3_1) (prim str_from_bytes %n2))
+  ((%n1_0 %n1_1) (prim str_from_bytes %n0))
+  ((%n4_0 %n4_1) (call #dc1ab76d5050c37359db02b98b827228221e2588db6828c6e21fb6377e62d0e5 [] (str str) -> (bool str) %n1_1 %n3_1))
+  (results %n4_0 %n4_1))

@@ -1,0 +1,3 @@
+(program [] () -> (str) ; r0
+  (%n0 (const str "a\"b"))
+  (results %n0))

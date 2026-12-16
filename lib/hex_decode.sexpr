@@ -1,0 +1,65 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: str -> (ok, bytes). Nested gamma guards for odd length and empty input, then a theta over pairs.
+; Invalid nibbles clear the ok flag; on failure the result bytes are empty.
+(program [] ((%in str)) -> (bool bytes)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%k4 (const i64 4))
+  (%ff (const i64 255))
+  (%s (prim str_as_bytes %in))
+  (%n (prim bytes_len %s))
+  (%par (prim bitand %n %one))
+  (%is_odd (prim eq %par %one))
+  (%is_empty (prim eq %n %zero))
+  (%true (const bool true))
+  (%false (const bool false))
+  (%empty (const bytes #x""))
+  ((%ok %out)
+    (if %is_odd
+      (then
+        (results %false %empty))
+      (else
+        ((%ok2 %out2)
+          (if %is_empty
+            (then
+              (results %true %empty))
+            (else
+              (%half2 (prim shr_u %n %one))
+              (%tbl (call @nibble_table))
+              ((%okb %buf0) (prim buf_new %half2 %zero))
+              ((%f_i %f_ok %f_buf %f_s %f_h %f_tbl)
+                (theta ((%l_i i64 %zero) (%l_ok bool %true) (%l_buf buf %buf0) (%l_s bytes %s) (%l_h i64 %half2) (%l_tbl bytes %tbl))
+                  (%one2 (const i64 1))
+                  (%k16 (const i64 16))
+                  (%k4b (const i64 4))
+                  (%mask (const i64 255))
+                  (%p (prim shl %l_i %one2))
+                  (%p1 (prim add %p %one2))
+                  ((%oka %ca) (prim bytes_at %l_s %p))
+                  ((%okb2 %cb) (prim bytes_at %l_s %p1))
+                  ((%okt1 %vh) (prim bytes_at %l_tbl %ca))
+                  ((%okt2 %vl) (prim bytes_at %l_tbl %cb))
+                  (%hv (prim lt %vh %k16))
+                  (%lv (prim lt %vl %k16))
+                  (%both (prim and %hv %lv))
+                  (%okn (prim and %l_ok %both))
+                  (%sh (prim shl %vh %k4b))
+                  (%bo (prim bitor %sh %vl))
+                  (%byte (prim bitand %bo %mask))
+                  ((%bnew %okw) (prim buf_set %l_buf %l_i %byte))
+                  (%ni (prim add %l_i %one2))
+                  (%cont (prim lt %ni %l_h))
+                  (results %cont %ni %okn %bnew %l_s %l_h %l_tbl)))
+              (%okall (prim and %f_ok %okb))
+              (%bs (prim buf_freeze %f_buf))
+              (%res
+                (if %okall
+                  (then
+                    (results %bs))
+                  (else
+                    (%e (const bytes #x""))
+                    (results %e))))
+              (results %okall %res))))
+        (results %ok2 %out2))))
+  (results %ok %out))

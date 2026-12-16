@@ -1,0 +1,12 @@
+(program [] ((%r0_a0 buf) (%r0_a1 bytes)) -> (buf) ; r0
+  (%n0 (const i64 0))
+  (%n1 (prim bytes_len %r0_a1))
+  ((%n2_0 %n2_1 %n2_2 %n2_3)
+    (theta ((%r1_a0 i64 %n0) (%r1_a1 buf %r0_a0) (%r1_a2 bytes %r0_a1) (%r1_a3 i64 %n1)) ; r1
+      (%n3 (const i64 1))
+      (%n6 (prim add %r1_a0 %n3))
+      (%n7 (prim lt %n6 %r1_a3))
+      ((%n4_0 %n4_1) (prim bytes_at %r1_a2 %r1_a0))
+      ((%n5_0 %n5_1) (prim buf_set %r1_a1 %n4_1 %r1_a0))
+      (results %n7 %n6 %n5_0 %r1_a2 %r1_a3)))
+  (results %n2_1))

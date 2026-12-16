@@ -1,0 +1,12 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: json_escape of a"b<LF> is a\"b\n (escaped quote, escaped newline)
+(program [] () -> (bool)
+  (%b (const bytes #x"6122620a"))
+  ((%ok %s) (prim str_from_bytes %b))
+  (%e (call @json_escape %s))
+  (%eb (prim str_as_bytes %e))
+  (%want (const bytes #x"615c22625c6e"))
+  (%same (prim bytes_eq %eb %want))
+  (%res (prim and %ok %same))
+  (results %res))

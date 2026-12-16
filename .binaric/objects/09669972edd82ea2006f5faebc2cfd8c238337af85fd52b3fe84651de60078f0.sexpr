@@ -1,0 +1,4 @@
+(program [] () -> (bool bytes) ; r0
+  (%n0 (const str "%D6%88%9By%ED%F7%F3%81%B0%25%FB%5C%12%A8%FF%B2%FD%19"))
+  ((%n1_0 %n1_1) (call #a5bd6c16dd2bd35d18fc1a3b37dcc9be45dbd2ce77e6e9931dc89be55c41fb9d [] (str) -> (bool bytes) %n0))
+  (results %n1_0 %n1_1))

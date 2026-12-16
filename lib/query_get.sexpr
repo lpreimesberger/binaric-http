@@ -1,0 +1,62 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: scan "k=v&k2=v2" segments with find_byte, compare names as raw bytes, form-decode the first matching value.
+; Returns (true, value) for the first match (flag-only "k" gives ""), or (false, "") if absent, malformed %-escape, or non-UTF-8 value.
+; '+' decodes to space (application/x-www-form-urlencoded). Keys are compared undecoded.
+(program [] ((%query str) (%key str)) -> (bool str)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%true (const bool true))
+  (%false (const bool false))
+  (%empty (const bytes #x""))
+  (%emptys (const str ""))
+  (%qb (prim str_as_bytes %query))
+  (%kb (prim str_as_bytes %key))
+  (%n (prim bytes_len %qb))
+  ((%f_pos %f_found %f_val %f_okv %f_q %f_kb %f_n)
+    (theta ((%l_pos i64 %zero) (%l_found bool %false) (%l_val bytes %empty) (%l_okv bool %true) (%l_q bytes %qb) (%l_kb bytes %kb) (%l_n i64 %n))
+      (%k0 (const i64 0))
+      (%k1 (const i64 1))
+      (%k38 (const i64 38))
+      (%k61 (const i64 61))
+      (%nplus (prim add %l_n %k1))
+      ((%hamp %amp) (call @find_byte %l_q %k38 %l_pos %l_n))
+      (%seg_end (if %hamp (then (results %amp)) (else (results %l_n))))
+      ((%heq %eqi) (call @find_byte %l_q %k61 %l_pos %seg_end))
+      (%name_end (if %heq (then (results %eqi)) (else (results %seg_end))))
+      (%nlen (prim sub %name_end %l_pos))
+      ((%nok %name) (prim bytes_slice %l_q %l_pos %nlen))
+      ((%ndok %ndec) (call @pct_decode %name %true))
+      (%m0 (prim bytes_eq %ndec %l_kb))
+      (%m (prim and %m0 %ndok))
+      (%nf0 (prim not %l_found))
+      (%take (prim and %m %nf0))
+      ((%nfound %nval %nokv)
+        (if %take
+          (then
+            (%raw
+              (if %heq
+                (then
+                  (%vs (prim add %eqi %k1))
+                  (%vl (prim sub %seg_end %vs))
+                  ((%rok %sr) (prim bytes_slice %l_q %vs %vl))
+                  (results %sr))
+                (else
+                  (results %empty))))
+            ((%dok %dec) (call @pct_decode %raw %true))
+            (results %true %dec %dok))
+          (else
+            (results %l_found %l_val %l_okv))))
+      (%np (prim add %seg_end %k1))
+      (%inr (prim lt %np %nplus))
+      (%nf (prim not %nfound))
+      (%cont (prim and %nf %inr))
+      (results %cont %np %nfound %nval %nokv %l_q %l_kb %l_n)))
+  (%okv2 (prim and %f_found %f_okv))
+  ((%oks %sres) (prim str_from_bytes %f_val))
+  (%fin_ok (prim and %okv2 %oks))
+  (%fin_str
+    (if %fin_ok
+      (then (results %sres))
+      (else (results %emptys))))
+  (results %fin_ok %fin_str))

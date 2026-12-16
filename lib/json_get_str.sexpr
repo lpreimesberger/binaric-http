@@ -1,0 +1,100 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: flat JSON object lookup. Walks the text tracking depth and skipping strings (so keys inside values are ignored).
+; A key counts only at depth 1 and only when followed by ':'. Returns (true, decoded) for a string value; anything else gives (false, "").
+(program [] ((%json str) (%key str)) -> (bool str)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%tr (const bool true))
+  (%fl (const bool false))
+  (%empty (const bytes #x""))
+  (%emptys (const str ""))
+  (%k34o (const i64 34))
+  (%s (prim str_as_bytes %json))
+  (%kb (prim str_as_bytes %key))
+  (%n (prim bytes_len %s))
+  ((%f_i %f_d %f_found %f_vs %f_s %f_kb %f_n)
+    (theta ((%l_i i64 %zero) (%l_d i64 %zero) (%l_found bool %fl) (%l_vs i64 %zero) (%l_s bytes %s) (%l_kb bytes %kb) (%l_n i64 %n))
+      (%k0 (const i64 0))
+      (%k1 (const i64 1))
+      (%k34 (const i64 34))
+      (%k123 (const i64 123))
+      (%k91 (const i64 91))
+      (%k125 (const i64 125))
+      (%k93 (const i64 93))
+      (%k58 (const i64 58))
+      ((%okc %c) (prim bytes_at %l_s %l_i))
+      (%is_q (prim eq %c %k34))
+      ((%ni %nd %nf %nv)
+        (if %is_q
+          (then
+            ((%cok %cl) (call @json_string_end %l_s %l_i %l_n))
+            (%ip1 (prim add %l_i %k1))
+            (%klen (prim sub %cl %ip1))
+            ((%kok %kslice) (prim bytes_slice %l_s %ip1 %klen))
+            (%kmatch (prim bytes_eq %kslice %l_kb))
+            (%d1 (prim eq %l_d %k1))
+            (%kk0 (prim and %cok %kmatch))
+            (%keyok (prim and %kk0 %d1))
+            (%cl1 (prim add %cl %k1))
+            (%j (call @json_skip_ws %l_s %cl1 %l_n))
+            ((%jok %cj) (prim bytes_at %l_s %j))
+            (%isc (prim eq %cj %k58))
+            (%jc (prim and %jok %isc))
+            (%hit (prim and %keyok %jc))
+            ((%sf %sv)
+              (if %hit
+                (then
+                  (%jp1 (prim add %j %k1))
+                  (%vsx (call @json_skip_ws %l_s %jp1 %l_n))
+                  (results %tr %vsx))
+                (else
+                  (results %fl %k0))))
+            (%nxi (if %cok (then (results %cl1)) (else (results %l_n))))
+            (results %nxi %l_d %sf %sv))
+          (else
+            (%isop0 (prim eq %c %k123))
+            (%isop1 (prim eq %c %k91))
+            (%isop (prim or %isop0 %isop1))
+            (%iscl0 (prim eq %c %k125))
+            (%iscl1 (prim eq %c %k93))
+            (%iscl (prim or %iscl0 %iscl1))
+            (%dneg (prim sub %k0 %k1))
+            (%dd
+              (if %isop
+                (then (results %k1))
+                (else
+                  (%dd2 (if %iscl (then (results %dneg)) (else (results %k0))))
+                  (results %dd2))))
+            (%nd (prim add %l_d %dd))
+            (%ni2 (prim add %l_i %k1))
+            (results %ni2 %nd %l_found %l_vs))))
+      (%more (prim lt %ni %l_n))
+      (%nf0 (prim not %nf))
+      (%cont (prim and %nf0 %more))
+      (results %cont %ni %nd %nf %nv %l_s %l_kb %l_n)))
+  ((%rfok %rfs)
+    (if %f_found
+      (then
+        ((%vok %vc) (prim bytes_at %f_s %f_vs))
+        (%isq0 (prim eq %vc %k34o))
+        (%isq (prim and %vok %isq0))
+        ((%rb %rs)
+          (if %isq
+            (then
+              ((%eok %ve) (call @json_string_end %f_s %f_vs %n))
+              (%vsp1 (prim add %f_vs %one))
+              (%vlen (prim sub %ve %vsp1))
+              ((%rok %raw) (prim bytes_slice %f_s %vsp1 %vlen))
+              ((%uok %dec) (call @json_unescape %raw))
+              ((%sok %sstr) (prim str_from_bytes %dec))
+              (%aa (prim and %eok %uok))
+              (%bb (prim and %aa %sok))
+              (%strv (if %bb (then (results %sstr)) (else (results %emptys))))
+              (results %bb %strv))
+            (else
+              (results %fl %emptys))))
+        (results %rb %rs))
+      (else
+        (results %fl %emptys))))
+  (results %rfok %rfs))

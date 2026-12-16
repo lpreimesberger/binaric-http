@@ -1,0 +1,12 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: a data char after padding ("ab=c") and a short length ("Zm9") are rejected
+(program [] () -> (bool)
+  (%in1 (const str "ab=c"))
+  ((%ok1 %b1) (call @base64_decode %in1))
+  (%in2 (const str "Zm9"))
+  ((%ok2 %b2) (call @base64_decode %in2))
+  (%n1 (prim not %ok1))
+  (%n2 (prim not %ok2))
+  (%ok (prim and %n1 %n2))
+  (results %ok))

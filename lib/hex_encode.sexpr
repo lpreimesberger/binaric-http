@@ -1,0 +1,39 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: bytes -> lowercase hex str. Empty input is a gamma guard because theta runs at least once.
+(program [] ((%in bytes)) -> (str)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%n (prim bytes_len %in))
+  (%is_empty (prim eq %n %zero))
+  (%out
+    (if %is_empty
+      (then
+        (%e (const str ""))
+        (results %e))
+      (else
+        (%blen (prim shl %n %one))
+        ((%okb %buf0) (prim buf_new %blen %zero))
+        (%tbl_s (const str "0123456789abcdef"))
+        (%tbl (prim str_as_bytes %tbl_s))
+        ((%f_i %f_buf %f_in %f_n %f_tbl)
+          (theta ((%l_i i64 %zero) (%l_buf buf %buf0) (%l_in bytes %in) (%l_n i64 %n) (%l_tbl bytes %tbl))
+            (%k4 (const i64 4))
+            (%k15 (const i64 15))
+            (%k1 (const i64 1))
+            ((%okb2 %byte) (prim bytes_at %l_in %l_i))
+            (%hi (prim shr_u %byte %k4))
+            (%lo (prim bitand %byte %k15))
+            ((%okh %hc) (prim bytes_at %l_tbl %hi))
+            ((%okl %lc) (prim bytes_at %l_tbl %lo))
+            (%i2 (prim shl %l_i %k1))
+            (%i2p (prim add %i2 %k1))
+            ((%b1 %ok1) (prim buf_set %l_buf %i2 %hc))
+            ((%b2 %ok2) (prim buf_set %b1 %i2p %lc))
+            (%ni (prim add %l_i %k1))
+            (%cont (prim lt %ni %l_n))
+            (results %cont %ni %b2 %l_in %l_n %l_tbl)))
+        (%bs (prim buf_freeze %f_buf))
+        ((%oks %s) (prim str_from_bytes %bs))
+        (results %s))))
+  (results %out))

@@ -1,0 +1,13 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: json_get_str decodes the escapes \u00e9 \u4e2d \n into UTF-8 bytes c3a9 e4b8ad 0a
+(program [] () -> (bool)
+  (%b (const bytes #x"7b2273223a225c75303065395c75346532645c6e227d"))
+  ((%ok %s) (prim str_from_bytes %b))
+  (%key (const str "s"))
+  ((%found %v) (call @json_get_str %s %key))
+  (%vb (prim str_as_bytes %v))
+  (%want (const bytes #x"c3a9e4b8ad0a"))
+  (%same (prim bytes_eq %vb %want))
+  (%res (prim and %found %same))
+  (results %res))

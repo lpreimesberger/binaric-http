@@ -1,0 +1,15 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: theta over bytes writing into a linear buf. For each index i of alpha, sets buf[alpha[i]] = i.
+(program [] ((%buf buf) (%alpha bytes)) -> (buf)
+  (%zero (const i64 0))
+  (%n (prim bytes_len %alpha))
+  ((%f_i %f_buf %f_alpha %f_n)
+    (theta ((%l_i i64 %zero) (%l_buf buf %buf) (%l_alpha bytes %alpha) (%l_n i64 %n))
+      (%one (const i64 1))
+      ((%ok_c %c) (prim bytes_at %l_alpha %l_i))
+      ((%b2 %ok2) (prim buf_set %l_buf %c %l_i))
+      (%nx (prim add %l_i %one))
+      (%cont (prim lt %nx %l_n))
+      (results %cont %nx %b2 %l_alpha %l_n)))
+  (results %f_buf))

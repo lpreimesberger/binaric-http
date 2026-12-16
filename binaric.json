@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "binaric-http",
+  "license": "MIT",
+  "copyright": ["Copyright (c) 2026 Creative Artistic Technology Camp"],
+  "store": ".binaric",
+  "roots": {
+    "hex_encode": "hex_encode",
+    "hex_decode": "hex_decode",
+    "base64_encode": "base64_encode",
+    "base64_decode": "base64_decode",
+    "url_decode": "url_decode",
+    "crc32": "crc32",
+    "query_get": "query_get",
+    "json_escape": "json_escape",
+    "json_get_str": "json_get_str"
+  },
+  "targets": {
+    "lib": {
+      "kind": "bundle",
+      "roots": ["hex_encode", "hex_decode", "base64_encode", "base64_decode", "url_decode", "crc32", "query_get", "json_escape", "json_get_str"],
+      "out": "dist/binaric-http.bnr"
+    }
+  },
+  "tests": [
+    {"name": "hex_encode", "root": "hex_encode", "args": ["0x00ff10abcd"], "expect_str": "00ff10abcd"},
+    {"name": "hex_encode empty", "root": "hex_encode", "args": ["0x"], "expect_str": ""},
+    {"name": "base64_encode RFC4648", "root": "base64_encode", "args": ["0x666f6f62"], "expect_str": "Zm9vYg=="},
+    {"name": "crc32 check value", "root": "crc32", "args": ["0x313233343536373839"], "expect_i64": 3421780262},
+    {"name": "json_escape quote and newline", "root": "json_escape", "args": ["a\"b\u000a"], "expect_str": "a\\\"b\\n"},
+    {"name": "hex_decode mixed case", "root": "bt_hex_decode", "expect_bool": true},
+    {"name": "hex_decode rejects", "root": "bt_hex_reject", "expect_bool": true},
+    {"name": "base64_decode padded", "root": "bt_b64_decode", "expect_bool": true},
+    {"name": "base64_decode rejects", "root": "bt_b64_reject", "expect_bool": true},
+    {"name": "url_decode", "root": "bt_url_decode", "expect_bool": true},
+    {"name": "url_decode rejects", "root": "bt_url_reject", "expect_bool": true},
+    {"name": "json_get_str skips nested decoys", "root": "bt_json_get_nested", "expect_bool": true},
+    {"name": "json_get_str decodes unicode and newline", "root": "bt_json_unicode", "expect_bool": true},
+    {"name": "json_get_str rejects surrogate pairs", "root": "bt_json_surrogate_reject", "expect_bool": true},
+    {"name": "query_get decodes space and plus", "root": "bt_query_get", "expect_bool": true}
+  ]
+}

@@ -1,0 +1,5 @@
+(program [] ((%r0_a0 str)) -> (bool bytes) ; r0
+  (%n2 (const bool false))
+  (%n3 (prim str_as_bytes %r0_a0))
+  ((%n4_0 %n4_1) (call #5d56ccfc28c52c86e0c9b0a4d7d60fbad499b8f30588e20a29840e7d0c5473de [] (bytes bool) -> (bool bytes) %n3 %n2))
+  (results %n4_0 %n4_1))

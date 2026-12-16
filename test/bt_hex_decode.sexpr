@@ -1,0 +1,10 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: hex_decode accepts mixed case and yields the right bytes
+(program [] () -> (bool)
+  (%in (const str "00FF10abCD"))
+  ((%okd %bs) (call @hex_decode %in))
+  (%want (const bytes #x"00ff10abcd"))
+  (%eqb (prim bytes_eq %bs %want))
+  (%ok (prim and %okd %eqb))
+  (results %ok))

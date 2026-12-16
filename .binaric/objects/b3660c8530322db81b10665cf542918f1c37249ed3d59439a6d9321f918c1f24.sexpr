@@ -1,0 +1,36 @@
+(program [] ((%r0_a0 bytes) (%r0_a1 i64) (%r0_a2 i64)) -> (i64) ; r0
+  (%n0 (prim lt %r0_a1 %r0_a2))
+  (%n1
+    (gamma %n0 ((%g1_a0 i64 %r0_a1) (%g1_a1 i64 %r0_a2)) -> (i64)
+      (branch false ((%r2_a0 i64) (%r2_a1 i64)) -> (i64) ; r2
+        (results %r2_a1))
+      (branch true ((%r1_a0 i64) (%r1_a1 i64)) -> (i64) ; r1
+        (results %r1_a0))))
+  ((%n2_0 %n2_1 %n2_2)
+    (theta ((%r3_a0 i64 %n1) (%r3_a1 bytes %r0_a0) (%r3_a2 i64 %r0_a2)) ; r3
+      (%n3 (const i64 1))
+      (%n5 (const i64 9))
+      (%n6 (const i64 10))
+      (%n7 (const i64 13))
+      (%n4 (const i64 32))
+      (%n9 (prim lt %r3_a0 %r3_a2))
+      ((%n8_0 %n8_1) (prim bytes_at %r3_a1 %r3_a0))
+      (%n11 (prim eq %n8_1 %n5))
+      (%n12 (prim eq %n8_1 %n6))
+      (%n13 (prim eq %n8_1 %n7))
+      (%n10 (prim eq %n8_1 %n4))
+      (%n15 (prim or %n12 %n13))
+      (%n14 (prim or %n10 %n11))
+      (%n16 (prim or %n14 %n15))
+      (%n17 (prim and %n9 %n16))
+      (%n18
+        (gamma %n17 ((%g18_a0 i64 %r3_a0) (%g18_a1 i64 %n3)) -> (i64)
+          (branch false ((%r5_a0 i64) (%r5_a1 i64)) -> (i64) ; r5
+            (results %r5_a0))
+          (branch true ((%r4_a0 i64) (%r4_a1 i64)) -> (i64) ; r4
+            (%n19 (prim add %r4_a0 %r4_a1))
+            (results %n19))))
+      (%n20 (prim lt %n18 %r3_a2))
+      (%n21 (prim and %n17 %n20))
+      (results %n21 %n18 %r3_a1 %r3_a2)))
+  (results %n2_0))

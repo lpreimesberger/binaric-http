@@ -1,0 +1,17 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: a per-character validity rule with bool ops only.
+; In the padding tail (%tail true) the char must be '='. Outside the tail it must be a data char (0..63), never '='.
+(program [] ((%c i64) (%tail bool) (%rev bytes)) -> (bool i64)
+  (%k61 (const i64 61))
+  (%k64 (const i64 64))
+  ((%okr %v) (prim bytes_at %rev %c))
+  (%is_pad (prim eq %c %k61))
+  (%not_pad (prim not %is_pad))
+  (%not_tail (prim not %tail))
+  (%is_data (prim lt %v %k64))
+  (%data_ok0 (prim and %not_pad %is_data))
+  (%data_ok (prim and %data_ok0 %not_tail))
+  (%pad_ok (prim and %is_pad %tail))
+  (%ok (prim or %data_ok %pad_ok))
+  (results %ok %v))

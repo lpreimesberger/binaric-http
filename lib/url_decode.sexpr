@@ -1,0 +1,10 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: str -> (ok, bytes) percent-decoding. Thin wrapper over pct_decode with plus=false (RFC 3986: '+' stays '+').
+(program [] ((%in str)) -> (bool bytes)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%f (const bool false))
+  (%s (prim str_as_bytes %in))
+  ((%ok %out) (call @pct_decode %s %f))
+  (results %ok %out))

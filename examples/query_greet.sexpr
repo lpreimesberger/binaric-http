@@ -1,0 +1,11 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Cloud handler: greets the "name" parameter from the raw query string.
+;   binaric project import-dir lib
+;   binaric store put examples/query_greet.sexpr --name query_greet
+;   binaric cloud invoke query_greet --path /hello --query "name=Ada+Lovelace&x=1" --api-key k
+; Argument order (from the skill): path, query[key], api_key, body, raw query string.
+(program [] ((%path str) (%qv str) (%api str) (%body str) (%raw str)) -> (str)
+  (%k (const str "name"))
+  ((%found %v) (call @query_get %raw %k))
+  (results %v))

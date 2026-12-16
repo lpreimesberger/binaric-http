@@ -1,0 +1,72 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: shared percent-decoder over bytes. %plus=true maps '+' to space (form encoding, for query strings).
+; Invalid %XX sets ok=false; result is empty on failure.
+(program [] ((%s bytes) (%plus bool)) -> (bool bytes)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%true (const bool true))
+  (%empty (const bytes #x""))
+  (%n (prim bytes_len %s))
+  (%is_empty (prim eq %n %zero))
+  ((%okr %outr)
+    (if %is_empty
+      (then
+        (results %true %empty))
+      (else
+        (%tbl (call @nibble_table))
+        ((%okb %buf0) (prim buf_new %n %zero))
+        ((%f_i %f_o %f_ok %f_buf %f_s %f_n %f_tbl %f_plus)
+          (theta ((%l_i i64 %zero) (%l_o i64 %zero) (%l_ok bool %true) (%l_buf buf %buf0) (%l_s bytes %s) (%l_n i64 %n) (%l_tbl bytes %tbl) (%l_plus bool %plus))
+            (%k1 (const i64 1))
+            (%k2 (const i64 2))
+            (%k3 (const i64 3))
+            (%k4 (const i64 4))
+            (%k16 (const i64 16))
+            (%k37 (const i64 37))
+            (%k43 (const i64 43))
+            (%k32 (const i64 32))
+            (%k255 (const i64 255))
+            ((%okc %c) (prim bytes_at %l_s %l_i))
+            (%is_pct (prim eq %c %k37))
+            ((%nb %no %ni %nok)
+              (if %is_pct
+                (then
+                  (%i1 (prim add %l_i %k1))
+                  (%i2 (prim add %l_i %k2))
+                  ((%oa %a) (prim bytes_at %l_s %i1))
+                  ((%ob %b) (prim bytes_at %l_s %i2))
+                  ((%oc %va) (prim bytes_at %l_tbl %a))
+                  ((%od %vb) (prim bytes_at %l_tbl %b))
+                  (%va_ok (prim lt %va %k16))
+                  (%vb_ok (prim lt %vb %k16))
+                  (%both (prim and %va_ok %vb_ok))
+                  (%okt (prim and %l_ok %both))
+                  (%hi (prim shl %va %k4))
+                  (%bo (prim bitor %hi %vb))
+                  (%byte (prim bitand %bo %k255))
+                  ((%bw %okw) (prim buf_set %l_buf %l_o %byte))
+                  (%ni3 (prim add %l_i %k3))
+                  (%no1 (prim add %l_o %k1))
+                  (results %bw %no1 %ni3 %okt))
+                (else
+                  (%is_p0 (prim eq %c %k43))
+                  (%is_plus (prim and %l_plus %is_p0))
+                  (%outc (if %is_plus (then (results %k32)) (else (results %c))))
+                  ((%bw2 %okw2) (prim buf_set %l_buf %l_o %outc))
+                  (%ni1 (prim add %l_i %k1))
+                  (%no2 (prim add %l_o %k1))
+                  (results %bw2 %no2 %ni1 %l_ok))))
+            (%cont (prim lt %ni %l_n))
+            (results %cont %ni %no %nok %nb %l_s %l_n %l_tbl %l_plus)))
+        (%bs (prim buf_freeze %f_buf))
+        ((%oksl %sl) (prim bytes_slice %bs %zero %f_o))
+        (%okall (prim and %f_ok %oksl))
+        (%res
+          (if %okall
+            (then
+              (results %sl))
+            (else
+              (results %empty))))
+        (results %okall %res))))
+  (results %okr %outr))

@@ -1,0 +1,16 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: builds a 256-entry reverse table in a buf, then freezes it to bytes. Entry c holds the hex nibble value of ASCII c, or 255 if invalid.
+(program [] () -> (bytes)
+  (%init (const i64 255))
+  (%sz (const i64 256))
+  (%lower_s (const str "0123456789abcdef"))
+  (%upper_s (const str "0123456789ABCDEF"))
+  (%zero (const i64 0))
+  ((%okb %buf0) (prim buf_new %sz %init))
+  (%lower (prim str_as_bytes %lower_s))
+  (%upper (prim str_as_bytes %upper_s))
+  (%buf1 (call @rev_fill %buf0 %lower))
+  (%buf2 (call @rev_fill %buf1 %upper))
+  (%tbl (prim buf_freeze %buf2))
+  (results %tbl))

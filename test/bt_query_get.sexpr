@@ -1,0 +1,13 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; self-test: query_get finds the second key, decodes %20 and '+' as spaces
+(program [] () -> (bool)
+  (%q (const bytes #x"613d3126623d253230782b79"))
+  ((%ok %s) (prim str_from_bytes %q))
+  (%key (const str "b"))
+  ((%found %v) (call @query_get %s %key))
+  (%vb (prim str_as_bytes %v))
+  (%want (const bytes #x"20782079"))
+  (%same (prim bytes_eq %vb %want))
+  (%res (prim and %found %same))
+  (results %res))

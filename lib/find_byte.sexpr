@@ -1,0 +1,22 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: linear scan returning (hit, index). Searches [from, limit). Index is only meaningful when hit is true.
+(program [] ((%b bytes) (%ch i64) (%from i64) (%lim i64)) -> (bool i64)
+  (%zero (const i64 0))
+  (%one (const i64 1))
+  (%false (const bool false))
+  ((%f_i %f_hit %f_b %f_ch %f_lim)
+    (theta ((%l_i i64 %from) (%l_hit bool %false) (%l_b bytes %b) (%l_ch i64 %ch) (%l_lim i64 %lim))
+      (%k1 (const i64 1))
+      ((%ok %c) (prim bytes_at %l_b %l_i))
+      (%inr (prim lt %l_i %l_lim))
+      (%eqc (prim eq %c %l_ch))
+      (%h0 (prim and %ok %eqc))
+      (%h (prim and %h0 %inr))
+      (%ni (prim add %l_i %k1))
+      (%more (prim lt %ni %l_lim))
+      (%nh (prim not %h))
+      (%cont (prim and %nh %more))
+      (results %cont %ni %h %l_b %l_ch %l_lim)))
+  (%pos (prim sub %f_i %one))
+  (results %f_hit %pos))

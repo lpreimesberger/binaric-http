@@ -1,0 +1,15 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; teaches: reverse table for base64. Entries are 255 (invalid) except the 64 alphabet chars (their index) and '=' (0; padding is validated by the caller).
+(program [] () -> (bytes)
+  (%init (const i64 255))
+  (%sz (const i64 256))
+  (%zero (const i64 0))
+  (%k61 (const i64 61))
+  (%alpha_s (const str "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"))
+  ((%okb %buf0) (prim buf_new %sz %init))
+  (%alpha (prim str_as_bytes %alpha_s))
+  (%buf1 (call @rev_fill %buf0 %alpha))
+  ((%buf2 %okz) (prim buf_set %buf1 %k61 %zero))
+  (%tbl (prim buf_freeze %buf2))
+  (results %tbl))

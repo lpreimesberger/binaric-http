@@ -1,0 +1,12 @@
+; SPDX-FileCopyrightText: 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Cloud handler example. POST a JSON body and get back the "name" field.
+;   binaric project import-dir lib     (json_get_str and its helpers come from lib/)
+;   binaric store put examples/json_greet.sexpr --name greet_handler
+;   binaric cloud serve greet_handler --port 8080 --max-requests 1
+;   curl -X POST --data '{"name":"Ada Lovelace"}' http://127.0.0.1:8080/hello
+; Note: `cloud serve` passes the request body as the 4th str argument; `cloud invoke` has no body flag.
+(program [] ((%path str) (%qk str) (%api str) (%body str)) -> (str)
+  (%k (const str "name"))
+  ((%found %v) (call @json_get_str %body %k))
+  (results %v))
