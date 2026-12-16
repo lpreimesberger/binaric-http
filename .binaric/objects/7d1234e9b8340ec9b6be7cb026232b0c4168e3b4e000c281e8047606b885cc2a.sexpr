@@ -1,7 +1,0 @@
-(program [] () -> (bool) ; r0
-  (%n0 (const str "00FF10abCD"))
-  (%n2 (const bytes #x"00ff10abcd"))
-  ((%n1_0 %n1_1) (call #adb6b82c10c50832bd5756c71b29de9165be948f8eed30a9be43de33eb52bd6c [] (str) -> (bool bytes) %n0))
-  (%n3 (prim bytes_eq %n1_1 %n2))
-  (%n4 (prim and %n1_0 %n3))
-  (results %n4))

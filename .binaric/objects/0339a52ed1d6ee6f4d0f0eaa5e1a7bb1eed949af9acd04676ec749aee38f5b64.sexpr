@@ -1,5 +1,0 @@
-(program [] () -> (bool) ; r0
-  (%n0 (const str "%zz"))
-  ((%n1_0 %n1_1) (call #0154d39f6f1b338304db665b83da4ab68387287264c438903b831131703ceece [] (str) -> (bool bytes) %n0))
-  (%n2 (prim not %n1_0))
-  (results %n2))

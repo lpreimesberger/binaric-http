@@ -12,12 +12,12 @@ Maintained by Creative Artistic Technology Camp. Licensed under MIT.
 | license | `MIT` |
 | copyright | `Copyright (c) 2026 Creative Artistic Technology Camp` |
 | author fingerprint | `d330227ca04ca3303d74d0ba31b67f207725f0b8c671b6077db85fb6a218e023` (ML-DSA-87) |
-| record format | `binaric-pkg-record/1`, `seq` 1 |
+| record format | `binaric-pkg-record/1`, `seq` 2 |
 | hash version | 3 |
 | effects | none (pure) |
-| bundle id | `42256b1be032da52827e92e855f0a2fe4ae07ae4ad6df089ee46fd23094af983` |
+| bundle id | `c3232677fe16ea9ad6443c7d41e4bf37c2372e860bbef67aab53c8ae9c9c4176` |
 | signature | ML-DSA-87, verified (`binaric bundle verify`) |
-| status | signed bundle; package record exists, not yet published to a catalog |
+| status | signed 9-root bundle and `seq` 2 record built; catalog entry not yet added (see known issues) |
 
 ## Public functions
 
@@ -89,7 +89,5 @@ docs/             static catalog mirror (GitHub Pages)
 
 ## Known issues
 
-- The package closure includes test, probe, and example roots (`bt_*`, `t_*`, `probe`, `qprobe`, `p`, `tcase`, `greet_handler`, `query_greet`). Only the nine functions above are public. These should be excluded from the package before publishing.
-- The record's summary text was set to "HTTP and related functions" and should be updated to describe the codec and JSON/query helpers.
-- Generated package state (`lib/bundles/`, `lib/by-name/`, `lib/catalog/`) sits inside `lib/` and should move out of the source tree.
+- The published mirror in `docs/` still has the old `seq` 1 record, whose bundle exposes 52 roots including test and probe helpers. The rebuilt `seq` 2 bundle exposes only the nine public roots, but the catalog rejects `seq` 2 (`first package for an (author, name) must be seq 1`). Until that is resolved, `docs/` should not be treated as the current release.
 - `buf_new` is capped at 65535 bytes by the compiler, so any function that builds output in a buffer inherits that limit. Not yet measured against real request sizes.

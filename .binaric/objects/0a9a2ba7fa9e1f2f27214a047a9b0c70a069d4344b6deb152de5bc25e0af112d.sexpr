@@ -1,4 +1,0 @@
-(program [] ((%r0_a0 str) (%r0_a1 str) (%r0_a2 str) (%r0_a3 str)) -> (str) ; r0
-  (%n0 (const str "name"))
-  ((%n1_0 %n1_1) (call #78772342cb477f9c3eaaf0e2b089d93e16d8814a981c32d087ea35048543893b [] (str str) -> (bool str) %r0_a3 %n0))
-  (results %n1_1))

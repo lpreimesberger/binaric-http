@@ -1,6 +1,0 @@
-(program [] () -> (bool) ; r0
-  (%n2 (const i64 3421780262))
-  (%n0 (const bytes #x"313233343536373839"))
-  (%n1 (call #54584bcab896b9b6f1094400226fb30222b621f440497210e505081de0c1483c [] (bytes) -> (i64) %n0))
-  (%n3 (prim eq %n1 %n2))
-  (results %n3))

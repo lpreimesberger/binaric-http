@@ -5,10 +5,10 @@ implementation under test is a binaric .sexpr stored and executed by the binaric
 
 Usage: python3 test/run_tests.py   (from the project root)
 """
-import base64, binascii, os, random, subprocess, sys, json, urllib.parse, zlib
+import atexit, base64, binascii, os, random, shutil, subprocess, sys, json, tempfile, urllib.parse, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BIN = os.path.join(ROOT, "binaric")
+BIN = shutil.which("binaric") or os.path.join(ROOT, "binaric")
 CASE = os.path.join(ROOT, "test", ".case.sexpr")
 NAME = "tcase"
 
@@ -23,8 +23,13 @@ stats = {"pass": 0, "fail": 0}
 failures = []
 
 
+# Each run uses a throwaway store so the committed .binaric/ never changes.
+STORE = tempfile.mkdtemp(prefix="binaric-test-store-")
+atexit.register(shutil.rmtree, STORE, True)
+
+
 def sh(args):
-    return subprocess.run([BIN] + args, cwd=ROOT, capture_output=True, text=True)
+    return subprocess.run([BIN] + args + ["--store", STORE], cwd=ROOT, capture_output=True, text=True)
 
 
 def store_lib(name):
